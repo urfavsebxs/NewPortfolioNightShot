@@ -2,7 +2,7 @@
 
 Personal portfolio of **Sebastián Parra**, backend developer and CEO at **TuSoft S.A.S.**, built around a retro CRT interface with a dark green “NightShot” palette.
 
-Live: [portfoliosebastian-gamma.vercel.app](https://portfoliosebastian-gamma.vercel.app)
+Live: [portfoliosebastiandev.vercel.app](https://portfoliosebastiandev.vercel.app)
 
 ![Sebastián Parra — NightShot portfolio](public/og-image-en.png)
 
@@ -66,7 +66,7 @@ bun preview    # preview the production build
 
 ## SEO
 
-- **Site URL**: `astro.config.mjs` reads `SITE_URL` (falls back to `https://portfoliosebastian-gamma.vercel.app`). Set it in Vercel when you connect a custom domain.
+- **Site URL**: `astro.config.mjs` reads `SITE_URL` (falls back to `https://portfoliosebastiandev.vercel.app`). Set it in Vercel when you connect a custom domain.
 - **Sitemap**: generated at `/sitemap-index.xml` with `xhtml:link` alternates for English and Spanish.
 - **robots.txt**: generated at `/robots.txt` with the sitemap URL.
 - **Canonical & hreflang**: every page declares `canonical`, `hreflang="en"`, `hreflang="es"` and `x-default`.

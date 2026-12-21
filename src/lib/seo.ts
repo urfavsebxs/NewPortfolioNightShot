@@ -1,6 +1,6 @@
 import { translations, type Lang, type PageKey } from '../i18n/translations';
 
-export const DEFAULT_SITE = 'https://portfoliosebastian-gamma.vercel.app';
+export const DEFAULT_SITE = 'https://portfoliosebastiandev.vercel.app';
 export const SITE_NAME = 'Sebastián Parra';
 export const GITHUB_URL = 'https://github.com/urfavsebxs';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/sebasparra940';

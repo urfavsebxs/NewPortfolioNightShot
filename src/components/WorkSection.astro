@@ -35,7 +35,7 @@ const stack = ['JAVA 21', 'SPRING BOOT 4', 'POSTGRESQL 16', 'REDIS', 'FLUTTER', 
 		<div class="grid-2">
 			<div class="card problem-card">
 				<p class="pixel-label-sm muted">{t.problemLabel}</p>
-				<h3 class="problem-card__heading">{t.problemHeading}</h3>
+				<h2 class="problem-card__heading">{t.problemHeading}</h2>
 				<p class="card__body">{t.problemBody}</p>
 				<div class="card__divider"></div>
 				<p class="pixel-label-sm mint">{t.productLabel}</p>
@@ -88,7 +88,7 @@ const stack = ['JAVA 21', 'SPRING BOOT 4', 'POSTGRESQL 16', 'REDIS', 'FLUTTER', 
 			{features.map((feature) => (
 				<article class="feature-card">
 					<span class="icon-box icon-box--lg"><Icon name={feature.icon} size={20} /></span>
-					<h3 class="feature-card__title">{feature.title}</h3>
+					<h2 class="feature-card__title">{feature.title}</h2>
 					<p class="feature-card__desc">{feature.desc}</p>
 				</article>
 			))}

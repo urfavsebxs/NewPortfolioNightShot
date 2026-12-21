@@ -1,42 +1,95 @@
 ---
-import '@fontsource/pixelify-sans/400.css';
-import '@fontsource/pixelify-sans/500.css';
-import '@fontsource/pixelify-sans/600.css';
-import '@fontsource/pixelify-sans/700.css';
-import '@fontsource/silkscreen/400.css';
-import '@fontsource/silkscreen/700.css';
-import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/500.css';
-import '@fontsource/jetbrains-mono/700.css';
+import '@fontsource/pixelify-sans/latin-400.css';
+import '@fontsource/pixelify-sans/latin-500.css';
+import '@fontsource/pixelify-sans/latin-600.css';
+import '@fontsource/pixelify-sans/latin-700.css';
+import '@fontsource/silkscreen/latin-400.css';
+import '@fontsource/silkscreen/latin-700.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '@fontsource/jetbrains-mono/latin-700.css';
 import '../styles/global.css';
-import type { Lang } from '../i18n/translations';
+import { translations, type Lang, type PageKey } from '../i18n/translations';
+import { DEFAULT_SITE, SITE_NAME, buildJsonLd, pathsFor } from '../lib/seo';
 
 interface Props {
 	title?: string;
 	description?: string;
 	lang?: Lang;
+	page?: PageKey;
 }
 
 const {
-	title = 'Sebastián Parra — Backend Developer & CEO at TuSoft S.A.S.',
-	description = 'Portfolio of Sebastián Parra — backend developer and CEO at TuSoft S.A.S., building FollowUp, a SaaS platform for gyms.',
+	title,
+	description,
 	lang = 'en',
+	page = 'home',
 } = Astro.props;
+
+const t = translations[lang];
+const meta = {
+	title: title ?? t.meta[page].title,
+	description: description ?? t.meta[page].description,
+};
+
+const site = Astro.site ?? new URL(DEFAULT_SITE);
+const paths = pathsFor(page);
+const enUrl = new URL(paths.en, site).href;
+const esUrl = new URL(paths.es, site).href;
+const canonical = lang === 'en' ? enUrl : esUrl;
+const ogLocale = lang === 'es' ? 'es_CO' : 'en_US';
+const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_CO';
+const ogImage = new URL(`/og-image-${lang}.png`, site).href;
+const ogImageAlt =
+	lang === 'es'
+		? 'Sebastián Parra — Desarrollador Backend y CEO en TuSoft S.A.S.'
+		: 'Sebastián Parra — Backend Developer & CEO at TuSoft S.A.S.';
+const keywords =
+	lang === 'es'
+		? 'Sebastián Parra, desarrollador backend, Java, Spring Boot, SaaS, TuSoft, FollowUp, Cúcuta, Colombia, portafolio'
+		: 'Sebastián Parra, backend developer, Java, Spring Boot, SaaS, TuSoft, FollowUp, Cúcuta, Colombia, portfolio';
+const jsonLd = JSON.stringify(buildJsonLd(lang, page, site.href)).replace(/</g, '\\u003c');
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} dir="ltr">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{meta.title}</title>
+		<meta name="description" content={meta.description} />
+		<meta name="author" content={SITE_NAME} />
+		<meta name="keywords" content={keywords} />
+		<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 		<meta name="theme-color" content="#04120E" />
-		<meta name="description" content={description} />
-		<meta property="og:title" content={title} />
-		<meta property="og:description" content={description} />
-		<meta property="og:type" content="website" />
-		<meta property="og:locale" content={lang === 'es' ? 'es_CO' : 'en_US'} />
-		<meta name="generator" content={Astro.generator} />
+		<meta name="color-scheme" content="dark" />
+		<meta name="application-name" content={SITE_NAME} />
+		<link rel="canonical" href={canonical} />
+		<link rel="alternate" hreflang="en" href={enUrl} />
+		<link rel="alternate" hreflang="es" href={esUrl} />
+		<link rel="alternate" hreflang="x-default" href={enUrl} />
+		<link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<title>{title}</title>
+
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content={SITE_NAME} />
+		<meta property="og:title" content={meta.title} />
+		<meta property="og:description" content={meta.description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:locale" content={ogLocale} />
+		<meta property="og:locale:alternate" content={ogLocaleAlt} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={ogImageAlt} />
+
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={meta.title} />
+		<meta name="twitter:description" content={meta.description} />
+		<meta name="twitter:image" content={ogImage} />
+		<meta name="twitter:image:alt" content={ogImageAlt} />
+
+		<script type="application/ld+json" set:html={jsonLd} />
 	</head>
 	<body>
 		<div class="crt-frame" aria-hidden="true">

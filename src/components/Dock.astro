@@ -9,7 +9,7 @@ interface Props {
 const { lang = 'en', current, altHref } = Astro.props;
 const t = translations[lang];
 const base = lang === 'es' ? '/es' : '';
-const homeHref = base || '/';
+const homeHref = base ? `${base}/` : '/';
 
 const GITHUB = 'https://github.com/urfavsebxs';
 const LINKEDIN = 'https://www.linkedin.com/in/sebasparra940';
@@ -18,7 +18,7 @@ const keys: PageKey[] = ['home', 'about', 'company', 'work', 'journey', 'contact
 const links = keys.map((key) => ({
 	key,
 	label: t.dock[key],
-	href: key === 'home' ? homeHref : `${base}/${key}`,
+	href: key === 'home' ? homeHref : `${base}/${key}/`,
 }));
 ---
 
@@ -50,7 +50,7 @@ const links = keys.map((key) => ({
 			</button>
 			<div class="dock__menu" id="dock-menu" data-dock-menu hidden>
 				<p class="dock__menu-title">{t.common.menuTitle}</p>
-				<a class="dock__menu-item" href={`${base}/contact`}>
+				<a class="dock__menu-item" href={`${base}/contact/`}>
 					{t.dock.contact} <span aria-hidden="true">→</span>
 				</a>
 				<button

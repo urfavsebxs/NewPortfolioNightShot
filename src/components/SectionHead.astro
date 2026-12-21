@@ -12,7 +12,7 @@ const { num, label, title, subtitle } = Astro.props;
 
 <header class="section__head">
 	<p class="eyebrow"><span class="lime">[ {num} ]</span> {label}</p>
-	<h2 class="section__title">{title}<span class="lime">.</span></h2>
+	<h1 class="section__title">{title}<span class="lime">.</span></h1>
 	{subtitle && <p class="section__sub">{subtitle}</p>}
 	<div class="sep" aria-hidden="true"><PixelPlus size={10} /></div>
 </header>

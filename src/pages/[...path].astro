@@ -9,7 +9,8 @@ import CompanySection from '../components/CompanySection.astro';
 import WorkSection from '../components/WorkSection.astro';
 import JourneySection from '../components/JourneySection.astro';
 import ContactSection from '../components/ContactSection.astro';
-import { translations, type Lang, type PageKey } from '../i18n/translations';
+import { type Lang, type PageKey } from '../i18n/translations';
+import { pathsFor } from '../lib/seo';
 
 export function getStaticPaths() {
 	const pages: PageKey[] = ['home', 'about', 'company', 'work', 'journey', 'contact'];
@@ -30,13 +31,11 @@ interface Props {
 	page: PageKey;
 }
 const { lang, page } = Astro.props;
-const t = translations[lang];
-const meta = t.meta[page];
-const altHref =
-	lang === 'en' ? (page === 'home' ? '/es' : `/es/${page}`) : page === 'home' ? '/' : `/${page}`;
+const paths = pathsFor(page);
+const altHref = lang === 'en' ? paths.es : paths.en;
 ---
 
-<Layout lang={lang} title={meta.title} description={meta.description}>
+<Layout lang={lang} page={page}>
 	<Titlebar lang={lang} altHref={altHref} />
 	{page === 'home' ? (
 		<main>

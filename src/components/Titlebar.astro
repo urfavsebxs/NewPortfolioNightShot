@@ -16,17 +16,17 @@ const EMAIL = 'mailto:sebastianparra940@gmail.com';
 
 <header class="titlebar">
 	<div class="titlebar__inner wrap">
-		<a class="brand" href={lang === 'es' ? '/es' : '/'} aria-label={t.homeAria} title={t.homeTitle}>
+		<a class="brand" href={lang === 'es' ? '/es/' : '/'} aria-label={t.homeAria} title={t.homeTitle}>
 			<img class="brand__avatar" src="/avatar.jpg" alt="" width="46" height="46" />
 			<span class="brand__name">sebastián</span>
 			<span class="brand__path">~/portfolio</span>
 		</a>
 		<div class="titlebar__right">
 			<nav class="socials" aria-label={t.socialLinks}>
-				<a href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+				<a href={GITHUB} target="_blank" rel="me noopener noreferrer" aria-label="GitHub">
 					<Icon name="github" size={19} />
 				</a>
-				<a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+				<a href={LINKEDIN} target="_blank" rel="me noopener noreferrer" aria-label="LinkedIn">
 					<Icon name="linkedin" size={19} />
 				</a>
 				<a href={EMAIL} aria-label={t.email}>

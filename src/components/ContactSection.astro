@@ -16,8 +16,8 @@ const EMAIL = 'mailto:sebastianparra940@gmail.com';
 
 const contactLinks = [
 	{ icon: 'mail', label: 'sebastianparra940@gmail.com', href: EMAIL, external: false },
-	{ icon: 'github', label: 'urfavsebxs', href: GITHUB, external: true },
-	{ icon: 'linkedin', label: 'sebasparra940', href: LINKEDIN, external: true },
+	{ icon: 'github', label: 'urfavsebxs', href: GITHUB, external: true, me: true },
+	{ icon: 'linkedin', label: 'sebasparra940', href: LINKEDIN, external: true, me: true },
 ];
 ---
 
@@ -50,7 +50,7 @@ const contactLinks = [
 						class="contact-link"
 						href={link.href}
 						target={link.external ? '_blank' : undefined}
-						rel={link.external ? 'noopener noreferrer' : undefined}
+						rel={link.me ? 'me noopener noreferrer' : link.external ? 'noopener noreferrer' : undefined}
 					>
 						<Icon name={link.icon} size={14} stroke={2} />
 						{link.label}

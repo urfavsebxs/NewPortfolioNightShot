@@ -1,0 +1,102 @@
+---
+import Icon from './Icon.astro';
+import SectionHead from './SectionHead.astro';
+import { translations, type Lang } from '../i18n/translations';
+
+interface Props {
+	lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const t = translations[lang].journey;
+const GITHUB = 'https://github.com/urfavsebxs';
+---
+
+<section class="section" id="journey">
+	<div class="wrap">
+		<SectionHead num="04" label={t.label} title={t.title} subtitle={t.subtitle} />
+		<div class="grid-2">
+			<div class="stack">
+				<div class="card card--tight edu-card">
+					<div class="edu-card__head">
+						<span class="icon-box icon-box--lg"><Icon name="graduation-cap" size={20} /></span>
+						<span class="tag tag--lime">{t.inProgress}</span>
+					</div>
+					<h3 class="edu-card__title">{t.degree}</h3>
+					<div class="edu-meta">
+						<span class="edu-meta__school">SENA</span>
+						<span>·</span>
+						<span>{t.location}</span>
+						<span>·</span>
+						<span class="edu-meta__date">{t.dates}</span>
+					</div>
+					<div class="progress">
+						<div class="progress__blocks" aria-hidden="true">
+							{Array.from({ length: 20 }, (_, i) => (
+								<span
+									class:list={[
+										'progress__block',
+										i < 11 && 'progress__block--on',
+										i === 11 && 'progress__block--lime',
+									]}
+								></span>
+							))}
+						</div>
+						<span class="progress__pct">{t.percent}</span>
+					</div>
+				</div>
+
+				<div class="card card--tight edu-card">
+					<div class="fcc-head">
+						<span class="icon-box icon-box--lg"><Icon name="terminal" size={20} /></span>
+						<div>
+							<div class="fcc-title">{t.fcc}</div>
+							<div class="fcc-sub">{t.certifications}</div>
+						</div>
+					</div>
+					<div class="check-list">
+						{t.certs.map((cert) => (
+							<div class="check-item">
+								<Icon name="check" size={13} stroke={2.6} />
+								{cert}
+							</div>
+						))}
+					</div>
+				</div>
+			</div>
+
+			<div class="card card--tight gh-card">
+				<div class="gh-head">
+					<a class="gh-handle" href={GITHUB} target="_blank" rel="noopener noreferrer">
+						<Icon name="github" size={16} />
+						github.com/urfavsebxs
+					</a>
+					<a
+						class="gh-head__arrow"
+						href={GITHUB}
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="GitHub"
+					>
+						<Icon name="arrow-up-right" size={14} stroke={2.2} />
+					</a>
+				</div>
+				<div class="gh-stats">
+					{t.ghStats.map((stat) => (
+						<div class="stat">
+							<div class="stat__value">{stat.value}</div>
+							<div class="stat__label">{stat.label}</div>
+						</div>
+					))}
+				</div>
+				<div class="gh-divider"></div>
+				<div class="gh-foot">
+					<span>{t.ghFooter}</span>
+					<a href={GITHUB} target="_blank" rel="noopener noreferrer">
+						{t.follow}
+						<Icon name="arrow-up-right" size={11} stroke={2.2} />
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

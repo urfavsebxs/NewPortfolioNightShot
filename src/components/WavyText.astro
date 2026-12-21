@@ -1,0 +1,24 @@
+---
+interface Props {
+	text: string;
+	accentTail?: string;
+}
+const { text, accentTail = '' } = Astro.props;
+const hasTail = accentTail.length > 0 && text.endsWith(accentTail);
+const main = hasTail ? text.slice(0, -accentTail.length) : text;
+---
+
+<span class="wavy-text"
+	><span class="sr-only">{text}</span><span aria-hidden="true"
+		>{main.split('').map((ch, i) =>
+			ch === ' ' ? (
+				<span class="wavy-space"> </span>
+			) : (
+				<span class="wavy wavy--sm" style={`--i:${i}`}>{ch}</span>
+			)
+		)}{hasTail &&
+			accentTail.split('').map((ch, i) => (
+				<span class="wavy wavy--sm lime" style={`--i:${i}`}>{ch}</span>
+			))}</span
+	></span
+>

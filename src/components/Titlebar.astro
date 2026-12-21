@@ -1,0 +1,53 @@
+---
+import Icon from './Icon.astro';
+import { translations, type Lang } from '../i18n/translations';
+
+interface Props {
+	lang?: Lang;
+	altHref: string;
+}
+const { lang = 'en', altHref } = Astro.props;
+const t = translations[lang].common;
+
+const GITHUB = 'https://github.com/urfavsebxs';
+const LINKEDIN = 'https://www.linkedin.com/in/sebasparra940';
+const EMAIL = 'mailto:sebastianparra940@gmail.com';
+---
+
+<header class="titlebar">
+	<div class="titlebar__inner wrap">
+		<a class="brand" href={lang === 'es' ? '/es' : '/'} aria-label={t.homeAria} title={t.homeTitle}>
+			<img class="brand__avatar" src="/avatar.jpg" alt="" width="46" height="46" />
+			<span class="brand__name">sebastián</span>
+			<span class="brand__path">~/portfolio</span>
+		</a>
+		<div class="titlebar__right">
+			<nav class="socials" aria-label={t.socialLinks}>
+				<a href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+					<Icon name="github" size={19} />
+				</a>
+				<a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+					<Icon name="linkedin" size={19} />
+				</a>
+				<a href={EMAIL} aria-label={t.email}>
+					<Icon name="mail" size={19} />
+				</a>
+			</nav>
+			<div class="lang" aria-label={t.language}>
+				{lang === 'en' ? (
+					<>
+						<span class="lang__active" aria-current="true">EN</span>
+						<span aria-hidden="true">/</span>
+						<a href={altHref} hreflang="es" lang="es" title={t.switchLang}>ES</a>
+					</>
+				) : (
+					<>
+						<a href={altHref} hreflang="en" lang="en" title={t.switchLang}>EN</a>
+						<span aria-hidden="true">/</span>
+						<span class="lang__active" aria-current="true">ES</span>
+					</>
+				)}
+			</div>
+		</div>
+	</div>
+</header>

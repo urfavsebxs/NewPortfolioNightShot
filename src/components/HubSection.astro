@@ -1,0 +1,113 @@
+---
+import Icon from './Icon.astro';
+import PixelPlus from './PixelPlus.astro';
+import WavyText from './WavyText.astro';
+import { translations, type Lang } from '../i18n/translations';
+
+interface Props {
+	lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const t = translations[lang];
+const base = lang === 'es' ? '/es' : '';
+
+const GITHUB = 'https://github.com/urfavsebxs';
+
+const hubCards = [
+	{ icon: 'terminal', title: t.hub.cards.about, href: `${base}/about` },
+	{ icon: 'rocket', title: t.hub.cards.work, href: `${base}/work` },
+	{ icon: 'mail', title: t.hub.cards.contact, href: `${base}/contact` },
+	{ icon: 'building', title: t.hub.cards.company, href: `${base}/company` },
+	{ icon: 'graduation-cap', title: t.hub.cards.journey, href: `${base}/journey` },
+	{ icon: 'github', title: t.hub.cards.github, href: GITHUB, external: true },
+];
+
+const spells = [
+	{ cls: 'spell--l1', pluses: ['#34f5c5', '#34f5c5', '#c8ff6a'], label: 'L1' },
+	{ cls: 'spell--l2', pluses: ['#34f5c5', '#c8ff6a'], label: 'L2' },
+	{ cls: 'spell--l3', pluses: ['#ffb84d'], label: 'L3' },
+];
+---
+
+<section class="hub wrap" aria-labelledby="hero-title">
+	<h1 class="hero-title" id="hero-title" aria-label="Sebastián Parra">
+		<span class="hero-title__line" aria-hidden="true"
+			>{'SEBASTIÁN'.split('').map((ch, i) => <span class="wavy" style={`--i:${i}`}>{ch}</span>)}</span
+		>
+		<span class="hero-title__line" aria-hidden="true"
+			>{'PARRA'.split('').map((ch, i) => <span class="wavy" style={`--i:${i + 9}`}>{ch}</span>)}<span
+					class="wavy lime"
+					style="--i:14">.</span
+				></span
+		>
+	</h1>
+
+	<p class="hero-role">
+		<span class="pixel-label">{t.hub.role1}</span>
+		<span class="hero-role__slash">//</span>
+		<span class="pixel-label lime">{t.hub.role2}</span>
+	</p>
+
+	<div class="sep" aria-hidden="true"><PixelPlus size={10} /></div>
+
+	<div class="char-row">
+		<div class="char-group">
+			<img class="char-avatar" src="/avatar.jpg" alt="Sebastián Parra" width="92" height="92" />
+			<div class="dialog">
+				<svg class="dialog__connector" width="14" height="18" viewBox="0 0 12 20" aria-hidden="true">
+					<path d="M12 0v20H8v-4H4v-4H0V8h4V4h4V0z" fill="#7DFFD9"></path>
+				</svg>
+				<div class="dialog__name">
+					<span>sebastián parra</span>
+					<svg class="dialog__next" width="14" height="18" viewBox="0 0 12 20" aria-hidden="true">
+						<path d="M12 8v4H8v4H4v4H0V0h4v4h4v4z" fill="#C8FF6A"></path>
+					</svg>
+				</div>
+				<div class="dialog__text">
+					{t.hub.dialogLines.map((line, i) => (
+						<p>
+							<WavyText
+								text={line}
+								accentTail={i === t.hub.dialogLines.length - 1 ? '=w=' : undefined}
+							/>
+						</p>
+					))}
+				</div>
+			</div>
+		</div>
+
+		<div class="spells" aria-hidden="true">
+			{spells.map((spell) => (
+				<div class={`spell ${spell.cls}`}>
+					{spell.pluses.map((color) => (
+						<span style={`color:${color}`}><PixelPlus size={11} /></span>
+					))}
+					<span class="spell__label">{spell.label}</span>
+				</div>
+			))}
+		</div>
+	</div>
+
+	<div class="vim" aria-hidden="true">
+		<span>portfolio.md</span>
+		<span class="vim__pos">1,1</span>
+		<span>{t.hub.vimAll}</span>
+	</div>
+
+	<nav class="hub-cards" aria-label={t.common.pages}>
+		{hubCards.map((card) => (
+			<a
+				class="hub-card"
+				href={card.href}
+				target={card.external ? '_blank' : undefined}
+				rel={card.external ? 'noopener noreferrer' : undefined}
+			>
+				<Icon name={card.icon} size={20} class="hub-card__icon" />
+				<span class="hub-card__title">{card.title}</span>
+				<Icon name="arrow-up-right" size={14} stroke={2} class="hub-card__arrow" />
+			</a>
+		))}
+	</nav>
+
+	<div class="sep" aria-hidden="true"><PixelPlus size={10} /></div>
+</section>

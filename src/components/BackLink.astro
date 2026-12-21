@@ -1,0 +1,16 @@
+---
+import { translations, type Lang } from '../i18n/translations';
+
+interface Props {
+	lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const t = translations[lang].common;
+const href = lang === 'es' ? '/es' : '/';
+---
+
+<div class="page-back wrap">
+	<a class="text-link" href={href} title={t.homeTitle}>
+		<span class="text-link__prompt">←</span> {t.backToHub}
+	</a>
+</div>

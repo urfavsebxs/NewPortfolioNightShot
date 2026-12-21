@@ -1,23 +1,63 @@
+---
+import '@fontsource/pixelify-sans/400.css';
+import '@fontsource/pixelify-sans/500.css';
+import '@fontsource/pixelify-sans/600.css';
+import '@fontsource/pixelify-sans/700.css';
+import '@fontsource/silkscreen/400.css';
+import '@fontsource/silkscreen/700.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/700.css';
+import '../styles/global.css';
+import type { Lang } from '../i18n/translations';
+
+interface Props {
+	title?: string;
+	description?: string;
+	lang?: Lang;
+}
+
+const {
+	title = 'Sebastián Parra — Backend Developer & CEO at TuSoft S.A.S.',
+	description = 'Portfolio of Sebastián Parra — backend developer and CEO at TuSoft S.A.S., building FollowUp, a SaaS platform for gyms.',
+	lang = 'en',
+} = Astro.props;
+---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#04120E" />
+		<meta name="description" content={description} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content={lang === 'es' ? 'es_CO' : 'en_US'} />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<title>{title}</title>
 	</head>
 	<body>
+		<div class="crt-frame" aria-hidden="true">
+			<span class="crt-frame__line"></span>
+			<span class="crt-frame__corners"></span>
+		</div>
 		<slot />
+		<script>
+			const clock = document.querySelector<HTMLElement>('[data-clock]');
+			const tick = () => {
+				if (!clock) return;
+				const time = new Intl.DateTimeFormat('en-GB', {
+					timeZone: 'America/Bogota',
+					hour: '2-digit',
+					minute: '2-digit',
+					hour12: false,
+				}).format(new Date());
+				clock.textContent = `${time} UTC-05`;
+			};
+			tick();
+			setInterval(tick, 30000);
+		</script>
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>

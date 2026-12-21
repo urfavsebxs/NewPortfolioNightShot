@@ -1,0 +1,102 @@
+---
+import Icon from './Icon.astro';
+import SectionHead from './SectionHead.astro';
+import { translations, type Lang } from '../i18n/translations';
+
+interface Props {
+	lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const t = translations[lang].work;
+
+const FOLLOWUP = 'https://followup.tusoft.tech/';
+const featureIcons = [
+	'layers',
+	'credit-card',
+	'key-round',
+	'scan-face',
+	'smartphone',
+	'palette',
+	'shield-check',
+	'file-down',
+];
+const features = t.features.map((feature, i) => ({ ...feature, icon: featureIcons[i] }));
+const stack = ['JAVA 21', 'SPRING BOOT 4', 'POSTGRESQL 16', 'REDIS', 'FLUTTER', 'GO', 'PYTHON', 'DOCKER'];
+---
+
+<section class="section" id="work">
+	<div class="wrap">
+		<SectionHead num="03" label={t.label} title={t.title} subtitle={t.subtitle} />
+		<div class="tag-row work-tags">
+			<span class="tag tag--lime">{t.tags[0]}</span>
+			<span class="tag">{t.tags[1]}</span>
+		</div>
+
+		<div class="grid-2">
+			<div class="card problem-card">
+				<p class="pixel-label-sm muted">{t.problemLabel}</p>
+				<h3 class="problem-card__heading">{t.problemHeading}</h3>
+				<p class="card__body">{t.problemBody}</p>
+				<div class="card__divider"></div>
+				<p class="pixel-label-sm mint">{t.productLabel}</p>
+				<p class="card__body">{t.productBody}</p>
+				<div class="check-list">
+					{t.highlights.map((item) => (
+						<div class="check-item">
+							<Icon name="check" size={13} stroke={2.6} />
+							{item}
+						</div>
+					))}
+				</div>
+				<div class="work-ctas">
+					<a class="btn btn--primary" href={FOLLOWUP} target="_blank" rel="noopener noreferrer">
+						{t.visit}
+						<Icon name="arrow-up-right" size={14} stroke={2.4} />
+					</a>
+					<a class="text-link" href={FOLLOWUP} target="_blank" rel="noopener noreferrer">
+						{t.liveLink}
+						<Icon name="arrow-up-right" size={14} stroke={2.2} />
+					</a>
+				</div>
+			</div>
+
+			<div class="stack">
+				<div class="card card--tight stack">
+					<p class="pixel-label-sm lime">{t.achievementsLabel}</p>
+					<div class="achievements">
+						{t.achievements.map((item) => (
+							<div class="check-item">
+								<Icon name="check" size={13} stroke={2.6} />
+								{item}
+							</div>
+						))}
+					</div>
+				</div>
+
+				<div class="card card--dashed card--tight vision">
+					<p class="pixel-label-sm mint">{t.visionLabel}</p>
+					<p class="vision__quote">
+						{t.visionBefore}<span class="lime">{t.visionHighlight}</span>{t.visionAfter}
+					</p>
+					<p class="vision__note">{t.visionNote}</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="line-label">{t.whatsInside}</div>
+		<div class="feature-grid">
+			{features.map((feature) => (
+				<article class="feature-card">
+					<span class="icon-box icon-box--lg"><Icon name={feature.icon} size={20} /></span>
+					<h3 class="feature-card__title">{feature.title}</h3>
+					<p class="feature-card__desc">{feature.desc}</p>
+				</article>
+			))}
+		</div>
+
+		<div class="line-label line-label--muted">{t.builtWith}</div>
+		<div class="tag-row">
+			{stack.map((tech) => <span class="tag">{tech}</span>)}
+		</div>
+	</div>
+</section>

@@ -1,0 +1,143 @@
+---
+import { translations, type Lang, type PageKey } from '../i18n/translations';
+
+interface Props {
+	lang?: Lang;
+	current?: PageKey;
+	altHref: string;
+}
+const { lang = 'en', current, altHref } = Astro.props;
+const t = translations[lang];
+const base = lang === 'es' ? '/es' : '';
+const homeHref = base || '/';
+
+const GITHUB = 'https://github.com/urfavsebxs';
+const LINKEDIN = 'https://www.linkedin.com/in/sebasparra940';
+
+const keys: PageKey[] = ['home', 'about', 'company', 'work', 'journey', 'contact'];
+const links = keys.map((key) => ({
+	key,
+	label: t.dock[key],
+	href: key === 'home' ? homeHref : `${base}/${key}`,
+}));
+---
+
+<footer class="dock">
+	<div class="dock__inner wrap">
+		<div class="dock__left">
+			<a class="dock__brand" href={homeHref} title={t.common.homeTitle}>nightshot.os</a>
+			<span class="dock__sep" aria-hidden="true"></span>
+			<nav class="dock__links" aria-label={t.common.pages}>
+				{links.map((link) => (
+					<a href={link.href} aria-current={current === link.key ? 'page' : undefined}>{link.label}</a>
+				))}
+			</nav>
+		</div>
+		<div class="dock__right">
+			<span class="dock__clock" data-clock>22:59 UTC-05</span>
+			<button
+				class="dock__toggle"
+				type="button"
+				aria-expanded="false"
+				aria-controls="dock-menu"
+				aria-label={t.common.menu}
+				title={t.common.menu}
+				data-dock-toggle
+			>
+				<svg width="14" height="10" viewBox="0 0 12 8" aria-hidden="true">
+					<path d="M4 0h4v2h2v2h2v4H8V6H4v2H0V4h2V2h2z" fill="#C8FF6A"></path>
+				</svg>
+			</button>
+			<div class="dock__menu" id="dock-menu" data-dock-menu hidden>
+				<p class="dock__menu-title">{t.common.menuTitle}</p>
+				<a class="dock__menu-item" href={`${base}/contact`}>
+					{t.dock.contact} <span aria-hidden="true">→</span>
+				</a>
+				<button
+					class="dock__menu-item"
+					type="button"
+					data-copy-email
+					data-label={t.common.copyEmail}
+					data-copied={t.common.copied}
+				>
+					<span data-copy-label>{t.common.copyEmail}</span> <span aria-hidden="true">⧉</span>
+				</button>
+				<a class="dock__menu-item" href={GITHUB} target="_blank" rel="noopener noreferrer">
+					GitHub <span aria-hidden="true">↗</span>
+				</a>
+				<a class="dock__menu-item" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
+					LinkedIn <span aria-hidden="true">↗</span>
+				</a>
+				<a
+					class="dock__menu-item"
+					href={altHref}
+					hreflang={lang === 'en' ? 'es' : 'en'}
+					lang={lang === 'en' ? 'es' : 'en'}
+				>
+					{t.common.langOption} <span aria-hidden="true">→</span>
+				</a>
+			</div>
+		</div>
+	</div>
+</footer>
+
+<script>
+	const toggle = document.querySelector<HTMLButtonElement>('[data-dock-toggle]');
+	const menu = document.querySelector<HTMLElement>('[data-dock-menu]');
+
+	if (toggle && menu) {
+		const setOpen = (open: boolean) => {
+			toggle.setAttribute('aria-expanded', String(open));
+			menu.hidden = !open;
+		};
+
+		toggle.addEventListener('click', (event) => {
+			event.stopPropagation();
+			setOpen(menu.hidden);
+		});
+
+		document.addEventListener('click', (event) => {
+			const target = event.target as Node;
+			if (!menu.hidden && !menu.contains(target) && !toggle.contains(target)) setOpen(false);
+		});
+
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && !menu.hidden) {
+				setOpen(false);
+				toggle.focus();
+			}
+		});
+	}
+
+	const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+	if (copyBtn) {
+		copyBtn.addEventListener('click', async () => {
+			const email = 'sebastianparra940@gmail.com';
+			let ok = false;
+			try {
+				await navigator.clipboard.writeText(email);
+				ok = true;
+			} catch {
+				try {
+					const area = document.createElement('textarea');
+					area.value = email;
+					area.style.position = 'fixed';
+					area.style.opacity = '0';
+					document.body.appendChild(area);
+					area.select();
+					ok = document.execCommand('copy');
+					area.remove();
+				} catch {
+					ok = false;
+				}
+			}
+			const label = copyBtn.querySelector<HTMLElement>('[data-copy-label]');
+			if (!label) return;
+			const original = copyBtn.dataset.label || 'COPY EMAIL';
+			label.textContent = ok ? copyBtn.dataset.copied || 'EMAIL COPIED!' : email;
+			window.setTimeout(() => {
+				label.textContent = original;
+			}, 1800);
+		});
+	}
+</script>
